@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/tls"
 	"embed"
 	"flag"
 	"log"
@@ -51,9 +52,10 @@ func main() {
 			zh.Config{
 				Addr: "localhost:8080",
 				TLS: zh.TLSConfig{
-					Addr:     "localhost:8443",
-					CertFile: "localhost+2.pem",
-					KeyFile:  "localhost+2-key.pem",
+					Addr:       "localhost:8443",
+					CertFile:   "localhost+2.pem",
+					KeyFile:    "localhost+2-key.pem",
+					MinVersion: tls.VersionTLS13,
 				},
 				SecurityHeaders: securityheaders.Config{
 					ContentSecurityPolicy: csp,
@@ -75,7 +77,8 @@ func main() {
 			zh.Config{
 				Addr: ":80",
 				TLS: zh.TLSConfig{
-					Addr: ":443",
+					Addr:       ":443",
+					MinVersion: tls.VersionTLS13,
 				},
 				Extensions: zh.ExtensionsConfig{
 					AutocertManager: mgr,
