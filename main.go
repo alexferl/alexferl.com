@@ -65,13 +65,6 @@ func main() {
 
 		h3Server := zchttp3.New(":8443", app)
 		app.SetHTTP3Server(h3Server)
-
-		app.Use(func(next http.Handler) http.Handler {
-			return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				w.Header().Add(httpx.HeaderAltSvc, `h3=":8443"; ma=86400`)
-				next.ServeHTTP(w, r)
-			})
-		})
 	} else {
 		app = zh.New(
 			zh.Config{
@@ -95,15 +88,6 @@ func main() {
 
 		h3Server := zchttp3.NewWithAutocert(":443", app, mgr)
 		app.SetHTTP3Server(h3Server)
-	}
-
-	if !*local && !*localTLS {
-		app.Use(func(next http.Handler) http.Handler {
-			return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				w.Header().Add(httpx.HeaderAltSvc, `h3=":443"; ma=86400`)
-				next.ServeHTTP(w, r)
-			})
-		})
 	}
 
 	app.Use(
