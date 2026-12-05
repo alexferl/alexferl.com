@@ -3,8 +3,8 @@ module alexferlcom
 go 1.27.0
 
 require (
-	github.com/a-h/templ v0.3.1001
-	github.com/alexferl/templaui v0.2.0
+	github.com/a-h/templ v0.3.1118
+	github.com/alexferl/templaui v0.3.0
 	github.com/alexferl/zerohttp v0.102.0
 	github.com/alexferl/zerohttp-contrib/extensions/autocert v0.2.0
 	github.com/alexferl/zerohttp-contrib/extensions/http3 v0.3.0
