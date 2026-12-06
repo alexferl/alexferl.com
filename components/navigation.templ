@@ -44,7 +44,7 @@ templ NavigationBar() {
 templ SocialButtons() {
 	@button.Buttons() {
 		@button.Button(button.ButtonProps{
-			IsAnchor:   true,
+			Kind:       button.KindAnchor,
 			IsOutlined: true,
 			Color:      button.IsWhite,
 			Attributes: templ.Attributes{
@@ -57,7 +57,7 @@ templ SocialButtons() {
 			}
 		}
 		@button.Button(button.ButtonProps{
-			IsAnchor:   true,
+			Kind:       button.KindAnchor,
 			IsOutlined: true,
 			Color:      button.IsWhite,
 			Attributes: templ.Attributes{
@@ -70,7 +70,7 @@ templ SocialButtons() {
 			}
 		}
 		@button.Button(button.ButtonProps{
-			IsAnchor:   true,
+			Kind:       button.KindAnchor,
 			IsOutlined: true,
 			Color:      button.IsWhite,
 			Attributes: templ.Attributes{

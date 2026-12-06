@@ -62,9 +62,9 @@ templ NotFoundContent() {
 templ NotFoundButtons() {
 	@button.Buttons(button.ButtonsProps{Alignment: button.IsCentered}) {
 		@button.Button(button.ButtonProps{
-			IsAnchor: true,
-			Color:    button.IsPrimary,
-			Size:     button.IsMedium,
+			Kind:  button.KindAnchor,
+			Color: button.IsPrimary,
+			Size:  button.IsMedium,
 			Attributes: templ.Attributes{
 				"href": "/",
 			},
