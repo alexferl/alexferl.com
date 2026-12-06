@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/a-h/templ v0.3.1118
 	github.com/alexferl/templaui v0.5.0
-	github.com/alexferl/zerohttp v0.102.0
+	github.com/alexferl/zerohttp v0.103.0
 	github.com/alexferl/zerohttp-contrib/extensions/autocert v0.2.0
 	github.com/alexferl/zerohttp-contrib/extensions/http3 v0.3.0
 	github.com/alexferl/zerohttp-contrib/middleware/compress v0.3.0
