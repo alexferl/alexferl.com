@@ -10,8 +10,8 @@ github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.2 h1:FwXy5GQIJsB87
 github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.2/go.mod h1:AaIkWlDJPWGghGr3Te2v+44VrWvmn+zhT4+eDhiQEAE=
 github.com/alexferl/zerohttp-contrib/extensions/http3 v1.0.2 h1:mqW9b04Nzk8EqrX/1L9W5IC3awxu6qgxLxIMkj7GjCg=
 github.com/alexferl/zerohttp-contrib/extensions/http3 v1.0.2/go.mod h1:3Qx6Bw72BpT7uenxkM5iGo4q9P/D8b/Vpze0xvxufMI=
-github.com/alexferl/zerohttp-contrib/middleware/compress v1.0.2 h1:7SnyKCrTAWwn8rc2vO5rce/NycX0cLUFie+HpCDGzyg=
-github.com/alexferl/zerohttp-contrib/middleware/compress v1.0.2/go.mod h1:g88gFP3TDPA4HYtatgRn7fftjRNyDWjT3zLCrb/0+js=
+github.com/alexferl/zerohttp-contrib/middleware/compress v1.0.3 h1:N21DosSkOr5N1S6MQYrrpYNWvulRNYoB5e9QbsmQta8=
+github.com/alexferl/zerohttp-contrib/middleware/compress v1.0.3/go.mod h1:4G4O7O8cKtqx5T7XcchpwCxT3twAi5xMzGKt/m/52Ds=
 github.com/andybalholm/brotli v1.3.0 h1:IdkhjSe/+34U+fP7FSR2Q6Poj1hnHUa2GoWmzXJd6qY=
 github.com/andybalholm/brotli v1.3.0/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
 github.com/cenkalti/backoff/v4 v4.3.0 h1:MyRJ/UdXutAwSAT+s3wNd7MfTIcy71VQueUuFK343L8=
