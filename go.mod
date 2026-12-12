@@ -6,7 +6,7 @@ require (
 	github.com/a-h/templ v0.3.1118
 	github.com/alexferl/templaui v1.1.0
 	github.com/alexferl/zerohttp v1.4.1
-	github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.2
+	github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.3
 	github.com/alexferl/zerohttp-contrib/extensions/http3 v1.0.2
 	github.com/alexferl/zerohttp-contrib/middleware/compress v1.0.2
 	golang.org/x/crypto v0.60.0

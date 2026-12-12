@@ -6,8 +6,8 @@ github.com/alexferl/templaui v1.1.0 h1:PKaQxIY+OL1c8u8DHPvOEagyul59R4+Kq27rhAgOe
 github.com/alexferl/templaui v1.1.0/go.mod h1:OugfQErqQrqBjU4/MggiTImxslTvYiPVTyWiGkk5jc4=
 github.com/alexferl/zerohttp v1.4.1 h1:cIAWilvXSQcYz2HChljtXpqX8qnokb3AtOc3PPpKk0Q=
 github.com/alexferl/zerohttp v1.4.1/go.mod h1:6vuBFYrLVjQ9ESdY9zc5qq0anzMKd2kFV3eo8mD4ZOY=
-github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.2 h1:FwXy5GQIJsB87RVL5Y4O8PWrrD87eksNZYbuXdqqh/g=
-github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.2/go.mod h1:AaIkWlDJPWGghGr3Te2v+44VrWvmn+zhT4+eDhiQEAE=
+github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.3 h1:6hnjJD9P/scwrgXO7riL9vaWk1YwGEtdepnyHQPFfek=
+github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.3/go.mod h1:Ur8Dmde23bo4hvo6odrLo09e9cvn2BQFw2Nq4M5QnJ0=
 github.com/alexferl/zerohttp-contrib/extensions/http3 v1.0.2 h1:mqW9b04Nzk8EqrX/1L9W5IC3awxu6qgxLxIMkj7GjCg=
 github.com/alexferl/zerohttp-contrib/extensions/http3 v1.0.2/go.mod h1:3Qx6Bw72BpT7uenxkM5iGo4q9P/D8b/Vpze0xvxufMI=
 github.com/alexferl/zerohttp-contrib/middleware/compress v1.0.2 h1:7SnyKCrTAWwn8rc2vO5rce/NycX0cLUFie+HpCDGzyg=
