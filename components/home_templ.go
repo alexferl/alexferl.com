@@ -545,7 +545,7 @@ func ProjectsSection() templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = ProjectCard("zerohttp", "Zero complexity, secure by default HTTP framework for Go.", "https://github.com/alexferl/zerohttp").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ProjectCard("zerohttp", "Zero complexity, secure by default HTTP framework for Go.", "https://github.com/zerohttp-dev/zerohttp").Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
