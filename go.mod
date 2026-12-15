@@ -5,11 +5,12 @@ go 1.27.0
 require (
 	github.com/a-h/templ v0.3.1118
 	github.com/alexferl/templaui v1.1.0
-	github.com/alexferl/zerohttp v1.4.1
-	github.com/alexferl/zerohttp-contrib/extensions/autocert v1.0.2
-	github.com/alexferl/zerohttp-contrib/extensions/http3 v1.0.2
-	github.com/alexferl/zerohttp-contrib/middleware/compress v1.0.2
-	golang.org/x/crypto v0.60.0
+	go.zerohttp.dev/contrib/extensions/autocert/v2 v2.0.0-rc.5
+	go.zerohttp.dev/contrib/extensions/http3/v2 v2.0.0-rc.5
+	go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0-rc.5
+	go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0-rc.5
+	go.zerohttp.dev/zerohttp/v2 v2.0.0-rc.4
+	golang.org/x/crypto v0.61.0
 )
 
 require (
@@ -25,12 +26,13 @@ require (
 	github.com/natefinch/atomic v1.0.1 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.66.0 // indirect
+	github.com/xyproto/randomstring v1.2.0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
-	golang.org/x/tools v0.52.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
+	golang.org/x/tools v0.53.0 // indirect
 )
 
 tool github.com/a-h/templ/cmd/templ
