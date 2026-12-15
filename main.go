@@ -5,12 +5,10 @@ import (
 	"crypto/tls"
 	"embed"
 	"flag"
-	"hash/fnv"
+	"io"
 	"log"
 	"net/http"
-	"strconv"
 
-	"github.com/a-h/templ"
 	zcautocert "go.zerohttp.dev/contrib/extensions/autocert/v2"
 	zchttp3 "go.zerohttp.dev/contrib/extensions/http3/v2"
 	zcbrotli "go.zerohttp.dev/contrib/middleware/compress/brotli/v2"
@@ -41,9 +39,11 @@ func main() {
 		hosts,
 	)
 
-	homeETag, err := pageETag(components.HomePage())
+	homeETag, err := etag.WeakETag(func(w io.Writer) error {
+		return components.HomePage().Render(context.Background(), w)
+	})
 	if err != nil {
-		log.Fatalf("hash home page: %v", err)
+		log.Fatalf("tag home page: %v", err)
 	}
 
 	var app *zh.Server
@@ -109,7 +109,6 @@ func main() {
 	}
 
 	app.Use(
-		varyOn("/"),
 		compress.New(compress.Config{
 			Algorithms: []compress.Algorithm{
 				"br",
@@ -123,12 +122,8 @@ func main() {
 			},
 		}),
 		etag.New(etag.Config{
-			Validator: func(r *http.Request) (string, bool) {
-				if r.URL.Path == "/" {
-					return homeETag, true
-				}
-				return "", false
-			},
+			Validator: etag.ByPath(map[string]string{"/": homeETag}),
+			Vary:      []string{httpx.HeaderAcceptEncoding},
 		}),
 	)
 
@@ -146,33 +141,4 @@ func main() {
 	}))
 
 	log.Fatal(app.Start(context.Background()))
-}
-
-// pageETag hashes a rendered static page once at startup, producing a weak
-// validator that is known before any request is served. It is weak because the
-// page is served with different content codings, and a strong validator would
-// have to be unique per encoded representation. Pages that depend on request
-// or volatile data must derive their validator from those inputs instead, or
-// omit the ETag and use a different caching directive.
-func pageETag(component templ.Component) (string, error) {
-	h := fnv.New64a()
-	if err := component.Render(context.Background(), h); err != nil {
-		return "", err
-	}
-	return `W/"` + strconv.FormatUint(h.Sum64(), 16) + `"`, nil
-}
-
-// varyOn adds Vary: Accept-Encoding for path before the ETag middleware can
-// answer If-None-Match with a 304. On that path the handler and the
-// compression middleware do not run, so neither would add the header, but
-// RFC 9110 requires a 304 to carry the Vary of the 200 it stands in for.
-func varyOn(path string) func(http.Handler) http.Handler {
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if r.URL.Path == path {
-				w.Header().Add(httpx.HeaderVary, httpx.HeaderAcceptEncoding)
-			}
-			next.ServeHTTP(w, r)
-		})
-	}
 }
