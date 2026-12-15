@@ -109,6 +109,7 @@ func main() {
 	}
 
 	app.Use(
+		varyOn("/"),
 		compress.New(compress.Config{
 			Algorithms: []compress.Algorithm{
 				"br",
@@ -121,11 +122,22 @@ func main() {
 				zczstd.Provider{},
 			},
 		}),
+		etag.New(etag.Config{
+			Validator: func(r *http.Request) (string, bool) {
+				if r.URL.Path == "/" {
+					return homeETag, true
+				}
+				return "", false
+			},
+		}),
 	)
 
 	app.FilesFS("/public/", staticFiles, "public")
 
-	app.GET("/", servePage(components.HomePage(), homeETag))
+	app.GET("/", zh.HandlerFunc(func(w http.ResponseWriter, r *http.Request) error {
+		w.Header().Set(httpx.HeaderContentType, httpx.MIMETextHTMLCharset)
+		return components.HomePage().Render(r.Context(), w)
+	}))
 
 	app.NotFound(zh.HandlerFunc(func(w http.ResponseWriter, r *http.Request) error {
 		w.Header().Set(httpx.HeaderContentType, httpx.MIMETextHTMLCharset)
@@ -136,29 +148,31 @@ func main() {
 	log.Fatal(app.Start(context.Background()))
 }
 
-// pageETag hashes a rendered static page once at startup, producing a strong
-// validator that is known before any request is served. Pages that depend on
-// request or volatile data must derive their validator from those inputs
-// instead, or omit the ETag and use a different caching directive.
+// pageETag hashes a rendered static page once at startup, producing a weak
+// validator that is known before any request is served. It is weak because the
+// page is served with different content codings, and a strong validator would
+// have to be unique per encoded representation. Pages that depend on request
+// or volatile data must derive their validator from those inputs instead, or
+// omit the ETag and use a different caching directive.
 func pageETag(component templ.Component) (string, error) {
 	h := fnv.New64a()
 	if err := component.Render(context.Background(), h); err != nil {
 		return "", err
 	}
-	return `"` + strconv.FormatUint(h.Sum64(), 16) + `"`, nil
+	return `W/"` + strconv.FormatUint(h.Sum64(), 16) + `"`, nil
 }
 
-// servePage sets the precomputed ETag before rendering, so the template may
-// stream with templ.Flush and a matching If-None-Match is answered with 304
-// without rendering at all.
-func servePage(component templ.Component, pageETag string) zh.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) error {
-		w.Header().Set(httpx.HeaderContentType, httpx.MIMETextHTMLCharset)
-		w.Header().Set(httpx.HeaderETag, pageETag)
-		if etag.Matches(r.Header.Get(httpx.HeaderIfNoneMatch), pageETag) {
-			w.WriteHeader(http.StatusNotModified)
-			return nil
-		}
-		return component.Render(r.Context(), w)
+// varyOn adds Vary: Accept-Encoding for path before the ETag middleware can
+// answer If-None-Match with a 304. On that path the handler and the
+// compression middleware do not run, so neither would add the header, but
+// RFC 9110 requires a 304 to carry the Vary of the 200 it stands in for.
+func varyOn(path string) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == path {
+				w.Header().Add(httpx.HeaderVary, httpx.HeaderAcceptEncoding)
+			}
+			next.ServeHTTP(w, r)
+		})
 	}
 }
