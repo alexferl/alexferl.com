@@ -9,7 +9,7 @@ require (
 	go.zerohttp.dev/contrib/extensions/http3/v2 v2.0.0-rc.5
 	go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0-rc.5
 	go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0-rc.5
-	go.zerohttp.dev/zerohttp/v2 v2.0.0-rc.5
+	go.zerohttp.dev/zerohttp/v2 v2.0.0-rc.6
 	golang.org/x/crypto v0.61.0
 )
 
