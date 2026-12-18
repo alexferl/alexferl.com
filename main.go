@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/alexferl/templaui/bulma"
 	zcautocert "go.zerohttp.dev/contrib/extensions/autocert/v2"
 	zchttp3 "go.zerohttp.dev/contrib/extensions/http3/v2"
 	zcbrotli "go.zerohttp.dev/contrib/middleware/compress/brotli/v2"
@@ -33,8 +34,8 @@ var contentSecurityPolicy = sh.NewCSP().
 	ScriptSrc(sh.CSPSelf).
 	ConnectSrc(sh.CSPSelf).
 	ImgSrc(sh.CSPSelf).
-	StyleSrc(sh.CSPSelf, "https://cdnjs.cloudflare.com").
-	FontSrc(sh.CSPSelf, "https://cdnjs.cloudflare.com").
+	StyleSrc(sh.CSPSelf).
+	FontSrc(sh.CSPSelf).
 	FrameAncestors(sh.CSPSelf).
 	FormAction(sh.CSPSelf).
 	String()
@@ -77,6 +78,7 @@ func main() {
 	)
 
 	app.FilesFS("/public/", staticFiles, "public")
+	app.FilesFS("/static/css/", bulma.FS(), "")
 
 	app.GET("/", zh.HandlerFunc(homeHandler))
 	app.NotFound(zh.HandlerFunc(notFoundHandler))

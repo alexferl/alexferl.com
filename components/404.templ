@@ -30,10 +30,12 @@ templ NotFoundContent() {
 					Class: []string{string(helpers.IsShadowless)},
 				}) {
 					@content.Content() {
-						<i
-							class={ "bx", "bx-error", string(helpers.HasTextWarning) }
+						<div
+							class={ string(helpers.HasTextWarning) }
 							style="font-size: 4rem; margin-bottom: 1rem;"
-						></i>
+						>
+							@IconError()
+						</div>
 						@title.Title(title.TitleProps{
 							Size:  title.Is1,
 							Class: []string{string(helpers.HasTextPrimary)},
@@ -70,7 +72,7 @@ templ NotFoundButtons() {
 			},
 		}) {
 			@icon.Icon() {
-				<i class="bx bxs-home"></i>
+				@IconHome()
 			}
 			<span>Take Me Home</span>
 		}

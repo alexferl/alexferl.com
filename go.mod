@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/a-h/templ v0.3.1118
-	github.com/alexferl/templaui v1.1.0
+	github.com/alexferl/templaui v1.2.0
 	go.zerohttp.dev/contrib/extensions/autocert/v2 v2.0.0
 	go.zerohttp.dev/contrib/extensions/http3/v2 v2.0.0
 	go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0
