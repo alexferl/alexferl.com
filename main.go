@@ -71,7 +71,7 @@ func main() {
 	)
 
 	app.FilesFS("/public/", staticFiles, "public")
-	app.FilesFS("/static/css/", bulma.FS(), "")
+	app.FilesFS(components.BulmaLocalPrefix, bulma.FS(), "")
 
 	app.GET("/", zh.HandlerFunc(homeHandler))
 	app.NotFound(zh.HandlerFunc(notFoundHandler))
@@ -84,7 +84,8 @@ func main() {
 // set to the application once the application is created.
 func serverConfig(local, localTLS bool) (zh.Config, *zchttp3.Server) {
 	cfg := zh.Config{
-		SecurityHeaders: sh.Config{ContentSecurityPolicy: contentSecurityPolicy},
+		SecurityHeaders:    sh.Config{ContentSecurityPolicy: contentSecurityPolicy},
+		StaticCacheControl: staticCacheControl,
 	}
 
 	switch {
@@ -122,6 +123,15 @@ func serverConfig(local, localTLS bool) (zh.Config, *zchttp3.Server) {
 		cfg.Extensions.HTTP3Server = h3Server
 		return cfg, h3Server
 	}
+}
+
+// staticCacheControl gives the versioned Bulma stylesheet a long-lived cache
+// and the other static assets a shorter one.
+func staticCacheControl(name string, _ bool) string {
+	if name == bulma.AssetPath {
+		return "public, max-age=31536000, immutable"
+	}
+	return "public, max-age=3600"
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) error {

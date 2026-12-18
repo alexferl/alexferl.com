@@ -1,10 +1,20 @@
 package components
 
-templ ExtraHeadElements() {
+templ ExtraHeadElements(props PageProps) {
 	<link rel="apple-touch-icon" sizes="180x180" href="/public/apple-touch-icon.png"/>
 	<link rel="icon" type="image/png" sizes="32x32" href="/public/favicon-32x32.png"/>
 	<link rel="icon" type="image/png" sizes="16x16" href="/public/favicon-16x16.png"/>
 	<link rel="manifest" href="/public/site.webmanifest"/>
-	<meta name="color-scheme" content="light dark"/>
+	if props.Canonical != "" {
+		<link rel="canonical" href={ templ.SafeURL(props.Canonical) }/>
+	}
+	<meta property="og:type" content="website"/>
+	<meta property="og:site_name" content="Alexandre Ferland"/>
+	<meta property="og:title" content={ props.Title }/>
+	<meta property="og:description" content={ props.Description }/>
+	if props.Canonical != "" {
+		<meta property="og:url" content={ props.Canonical }/>
+	}
+	<meta name="twitter:card" content="summary"/>
 	<link rel="stylesheet" href="/public/style.css"/>
 }

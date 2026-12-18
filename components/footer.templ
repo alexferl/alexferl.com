@@ -1,0 +1,23 @@
+package components
+
+import (
+	"time"
+
+	"github.com/alexferl/templaui/elements/paragraph"
+	"github.com/alexferl/templaui/helpers"
+	"github.com/alexferl/templaui/layout/container"
+	"github.com/alexferl/templaui/layout/footer"
+)
+
+templ SiteFooter() {
+	{{ year := time.Now().Format("2006") }}
+	@footer.Footer(footer.FooterProps{Class: []string{"py-5"}}) {
+		@container.Container(container.ContainerProps{Responsive: container.IsMaxDesktop}) {
+			@paragraph.Paragraph(paragraph.ParagraphProps{
+				Class: []string{string(helpers.HasTextCentered), string(helpers.IsSize7)},
+			}) {
+				© { year } Alexandre Ferland
+			}
+		}
+	}
+}

@@ -12,10 +12,10 @@ import templruntime "github.com/a-h/templ/runtime"
 import (
 	"github.com/alexferl/templaui/columns"
 	"github.com/alexferl/templaui/components/card"
+	"github.com/alexferl/templaui/elements/anchor"
 	"github.com/alexferl/templaui/elements/box"
 	"github.com/alexferl/templaui/elements/content"
 	"github.com/alexferl/templaui/elements/div"
-	"github.com/alexferl/templaui/elements/icon"
 	"github.com/alexferl/templaui/elements/paragraph"
 	"github.com/alexferl/templaui/elements/tag"
 	"github.com/alexferl/templaui/elements/title"
@@ -44,6 +44,7 @@ func HomePage() templ.Component {
 		templ_7745c5c3_Err = BasePage(PageProps{
 			Title:       "Home | Alexandre Ferland",
 			Description: "Experienced IT professional with 20+ years in software development, DevOps, system administration, and quality assurance.",
+			Canonical:   "https://alexferl.com/",
 		}, MainContent()).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -170,7 +171,7 @@ func AboutSection() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = title.Title(title.TitleProps{Size: title.Is4}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var7), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = title.Title(title.TitleProps{Size: title.Is4, Level: 1}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var7), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -273,67 +274,67 @@ func SkillsSection() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = title.Title(title.TitleProps{Size: title.Is4}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var12), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = title.Title(title.TitleProps{Size: title.Is4, Level: 2}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var12), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = SkillCategory("Programming Languages", []SkillTag{
-				{"Go", tag.IsPrimary},
-				{"Python", tag.IsPrimary},
-				{"JavaScript", tag.IsPrimary},
-				{"Shell Scripting", tag.IsPrimary},
+			templ_7745c5c3_Err = SkillCategory("Programming Languages", []string{
+				"Go",
+				"Python",
+				"JavaScript",
+				"Shell Scripting",
 			}).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = SkillCategory("Backend Development", []SkillTag{
-				{"REST APIs", tag.IsInfo},
-				{"Microservices", tag.IsInfo},
-				{"gRPC", tag.IsInfo},
+			templ_7745c5c3_Err = SkillCategory("Backend Development", []string{
+				"REST APIs",
+				"Microservices",
+				"gRPC",
 			}).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = SkillCategory("DevOps Tools", []SkillTag{
-				{"Docker", tag.IsSuccess},
-				{"Kubernetes", tag.IsSuccess},
-				{"Pulumi", tag.IsSuccess},
-				{"CI/CD Pipelines", tag.IsSuccess},
-				{"Prometheus/Grafana", tag.IsSuccess},
+			templ_7745c5c3_Err = SkillCategory("DevOps Tools", []string{
+				"Docker",
+				"Kubernetes",
+				"Pulumi",
+				"CI/CD Pipelines",
+				"Prometheus/Grafana",
 			}).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = SkillCategory("Cloud Platforms", []SkillTag{
-				{"GCP", tag.IsWarning},
-				{"Linode", tag.IsWarning},
-				{"OCI", tag.IsWarning},
+			templ_7745c5c3_Err = SkillCategory("Cloud Platforms", []string{
+				"GCP",
+				"Linode",
+				"OCI",
 			}).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = SkillCategory("Databases & Search Technologies", []SkillTag{
-				{"MongoDB", tag.IsDanger},
-				{"Redis", tag.IsDanger},
-				{"Elasticsearch", tag.IsDanger},
-				{"SQL", tag.IsDanger},
+			templ_7745c5c3_Err = SkillCategory("Databases & Search Technologies", []string{
+				"MongoDB",
+				"Redis",
+				"Elasticsearch",
+				"SQL",
 			}).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = SkillCategory("Security Fundamentals", []SkillTag{
-				{"Access Management", tag.IsLink},
-				{"Encryption", tag.IsLink},
-				{"Least Privilege", tag.IsLink},
-				{"Secure Software Development", tag.IsLink},
+			templ_7745c5c3_Err = SkillCategory("Security Fundamentals", []string{
+				"Access Management",
+				"Encryption",
+				"Least Privilege",
+				"Secure Software Development",
 			}).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = SkillCategory("Other Skills", []SkillTag{
-				{"Linux", tag.IsDark},
-				{"Networking Fundamentals", tag.IsDark},
-				{"Version Control (Git)", tag.IsDark},
+			templ_7745c5c3_Err = SkillCategory("Other Skills", []string{
+				"Linux",
+				"Networking Fundamentals",
+				"Version Control (Git)",
 			}).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -350,12 +351,7 @@ func SkillsSection() templ.Component {
 	})
 }
 
-type SkillTag struct {
-	Name  string
-	Color tag.Color
-}
-
-func SkillCategory(categoryName string, skills []SkillTag) templ.Component {
+func SkillCategory(categoryName string, skills []string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -399,7 +395,7 @@ func SkillCategory(categoryName string, skills []SkillTag) templ.Component {
 				var templ_7745c5c3_Var16 string
 				templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(categoryName)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/home.templ`, Line: 118, Col: 17}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/home.templ`, Line: 115, Col: 17}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
 				if templ_7745c5c3_Err != nil {
@@ -409,6 +405,7 @@ func SkillCategory(categoryName string, skills []SkillTag) templ.Component {
 			})
 			templ_7745c5c3_Err = title.Title(title.TitleProps{
 				Size:  title.Is5,
+				Level: 3,
 				Class: []string{string(helpers.MB3)},
 			}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var15), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
@@ -440,9 +437,9 @@ func SkillCategory(categoryName string, skills []SkillTag) templ.Component {
 						}
 						ctx = templ.InitializeContext(ctx)
 						var templ_7745c5c3_Var19 string
-						templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(skill.Name)
+						templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(skill)
 						if templ_7745c5c3_Err != nil {
-							return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/home.templ`, Line: 126, Col: 17}
+							return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/home.templ`, Line: 122, Col: 12}
 						}
 						_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
 						if templ_7745c5c3_Err != nil {
@@ -451,8 +448,7 @@ func SkillCategory(categoryName string, skills []SkillTag) templ.Component {
 						return nil
 					})
 					templ_7745c5c3_Err = tag.Tag(tag.TagProps{
-						Size:  tag.IsMedium,
-						Color: skill.Color,
+						Size: tag.IsMedium,
 					}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var18), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
@@ -521,7 +517,7 @@ func ProjectsSection() templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = title.Title(title.TitleProps{Size: title.Is4}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var22), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = title.Title(title.TitleProps{Size: title.Is4, Level: 2}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var22), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -546,6 +542,18 @@ func ProjectsSection() templ.Component {
 					return templ_7745c5c3_Err
 				}
 				templ_7745c5c3_Err = ProjectCard("zerohttp", "Zero complexity, secure by default HTTP framework for Go.", "https://github.com/zerohttp-dev/zerohttp").Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = ProjectCard("templaui", "Bulma CSS components for Go's templ templating language.", "https://github.com/alexferl/templaui").Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = ProjectCard("dxwire", "A web-based patch editor and manager for the Yamaha DX7 synthesizer.", "https://github.com/alexferl/dxwire").Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = ProjectCard("cure", "A World of Warcraft addon manager written in Go.", "https://github.com/alexferl/cure").Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -634,79 +642,7 @@ func ProjectCard(name, description, githubURL string) templ.Component {
 							}()
 						}
 						ctx = templ.InitializeContext(ctx)
-						var templ_7745c5c3_Var29 string
-						templ_7745c5c3_Var29, templ_7745c5c3_Err = templ.JoinStringErrs(name)
-						if templ_7745c5c3_Err != nil {
-							return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/home.templ`, Line: 161, Col: 11}
-						}
-						_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var29))
-						if templ_7745c5c3_Err != nil {
-							return templ_7745c5c3_Err
-						}
-						return nil
-					})
-					templ_7745c5c3_Err = title.Title(title.TitleProps{Size: title.Is6}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var28), templ_7745c5c3_Buffer)
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Var30 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-						templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-						templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-						if !templ_7745c5c3_IsBuffer {
-							defer func() {
-								templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-								if templ_7745c5c3_Err == nil {
-									templ_7745c5c3_Err = templ_7745c5c3_BufErr
-								}
-							}()
-						}
-						ctx = templ.InitializeContext(ctx)
-						var templ_7745c5c3_Var31 string
-						templ_7745c5c3_Var31, templ_7745c5c3_Err = templ.JoinStringErrs(description)
-						if templ_7745c5c3_Err != nil {
-							return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/home.templ`, Line: 164, Col: 18}
-						}
-						_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var31))
-						if templ_7745c5c3_Err != nil {
-							return templ_7745c5c3_Err
-						}
-						return nil
-					})
-					templ_7745c5c3_Err = paragraph.Paragraph(paragraph.ParagraphProps{Class: []string{"subtitle", string(helpers.IsSize7)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var30), templ_7745c5c3_Buffer)
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					return nil
-				})
-				templ_7745c5c3_Err = card.CardContent().Render(templ.WithChildren(ctx, templ_7745c5c3_Var27), templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Var32 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-					templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-					templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-					if !templ_7745c5c3_IsBuffer {
-						defer func() {
-							templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-							if templ_7745c5c3_Err == nil {
-								templ_7745c5c3_Err = templ_7745c5c3_BufErr
-							}
-						}()
-					}
-					ctx = templ.InitializeContext(ctx)
-					templ_7745c5c3_Var33 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-						templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-						templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-						if !templ_7745c5c3_IsBuffer {
-							defer func() {
-								templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-								if templ_7745c5c3_Err == nil {
-									templ_7745c5c3_Err = templ_7745c5c3_BufErr
-								}
-							}()
-						}
-						ctx = templ.InitializeContext(ctx)
-						templ_7745c5c3_Var34 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+						templ_7745c5c3_Var29 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 							templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 							templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
 							if !templ_7745c5c3_IsBuffer {
@@ -718,43 +654,70 @@ func ProjectCard(name, description, githubURL string) templ.Component {
 								}()
 							}
 							ctx = templ.InitializeContext(ctx)
-							templ_7745c5c3_Err = IconGitHub().Render(ctx, templ_7745c5c3_Buffer)
+							var templ_7745c5c3_Var30 string
+							templ_7745c5c3_Var30, templ_7745c5c3_Err = templ.JoinStringErrs(name)
+							if templ_7745c5c3_Err != nil {
+								return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/home.templ`, Line: 167, Col: 12}
+							}
+							_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var30))
 							if templ_7745c5c3_Err != nil {
 								return templ_7745c5c3_Err
 							}
 							return nil
 						})
-						templ_7745c5c3_Err = icon.Icon().Render(templ.WithChildren(ctx, templ_7745c5c3_Var34), templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = title.Title(title.TitleProps{Size: title.Is6, Level: 3}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var29), templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<span>View on GitHub</span>")
+						templ_7745c5c3_Var31 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+							templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+							templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+							if !templ_7745c5c3_IsBuffer {
+								defer func() {
+									templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+									if templ_7745c5c3_Err == nil {
+										templ_7745c5c3_Err = templ_7745c5c3_BufErr
+									}
+								}()
+							}
+							ctx = templ.InitializeContext(ctx)
+							var templ_7745c5c3_Var32 string
+							templ_7745c5c3_Var32, templ_7745c5c3_Err = templ.JoinStringErrs(description)
+							if templ_7745c5c3_Err != nil {
+								return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/home.templ`, Line: 170, Col: 19}
+							}
+							_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var32))
+							if templ_7745c5c3_Err != nil {
+								return templ_7745c5c3_Err
+							}
+							return nil
+						})
+						templ_7745c5c3_Err = paragraph.Paragraph(paragraph.ParagraphProps{Class: []string{"subtitle", string(helpers.IsSize7)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var31), templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = card.CardFooterItem(card.CardFooterItemProps{
-						Class: []string{string(helpers.HasTextPrimary)},
-						Attributes: templ.Attributes{
-							"href":   githubURL,
-							"target": "_blank",
-							"rel":    "noopener noreferrer",
-						},
-					}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var33), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = card.CardContent().Render(templ.WithChildren(ctx, templ_7745c5c3_Var28), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = card.CardFooter().Render(templ.WithChildren(ctx, templ_7745c5c3_Var32), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = card.Card(card.CardProps{
+					Class: []string{"project-card", string(helpers.IsShadowless)},
+				}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var27), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = card.Card(card.CardProps{
-				Class: []string{"project-card", string(helpers.IsShadowless)},
+			templ_7745c5c3_Err = anchor.Anchor(anchor.AnchorProps{
+				Href:      githubURL,
+				Target:    anchor.TargetBlank,
+				Rel:       []anchor.Rel{anchor.RelNoopener, anchor.RelNoreferrer},
+				Class:     []string{"project-card-link"},
+				AriaLabel: name + " on GitHub",
 			}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var26), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

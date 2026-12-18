@@ -1,6 +1,10 @@
 {
-	"name": "",
-	"short_name": "",
+	"name": "Alexandre Ferland",
+	"short_name": "Alex Ferland",
+	"description": "Experienced IT professional with 20+ years in software development, DevOps, system administration, and quality assurance.",
+	"lang": "en",
+	"start_url": "/",
+	"scope": "/",
 	"icons": [
 		{
 			"src": "/public/android-chrome-192x192.png",
@@ -13,7 +17,7 @@
 			"type": "image/png"
 		}
 	],
-	"theme_color": "#ffffff",
+	"theme_color": "#363636",
 	"background_color": "#ffffff",
 	"display": "standalone"
 }

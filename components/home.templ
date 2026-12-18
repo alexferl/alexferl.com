@@ -3,10 +3,10 @@ package components
 import (
 	"github.com/alexferl/templaui/columns"
 	"github.com/alexferl/templaui/components/card"
+	"github.com/alexferl/templaui/elements/anchor"
 	"github.com/alexferl/templaui/elements/box"
 	"github.com/alexferl/templaui/elements/content"
 	"github.com/alexferl/templaui/elements/div"
-	"github.com/alexferl/templaui/elements/icon"
 	"github.com/alexferl/templaui/elements/paragraph"
 	"github.com/alexferl/templaui/elements/tag"
 	"github.com/alexferl/templaui/elements/title"
@@ -19,6 +19,7 @@ templ HomePage() {
 	@BasePage(PageProps{
 		Title:       "Home | Alexandre Ferland",
 		Description: "Experienced IT professional with 20+ years in software development, DevOps, system administration, and quality assurance.",
+		Canonical:   "https://alexferl.com/",
 	}, MainContent())
 }
 
@@ -38,7 +39,7 @@ templ AboutSection() {
 	@box.Box(box.BoxProps{
 		Class: []string{string(helpers.IsShadowless)},
 	}) {
-		@title.Title(title.TitleProps{Size: title.Is4}) {
+		@title.Title(title.TitleProps{Size: title.Is4, Level: 1}) {
 			About Me
 		}
 		@content.Content() {
@@ -58,61 +59,57 @@ templ SkillsSection() {
 	@box.Box(box.BoxProps{
 		Class: []string{string(helpers.IsShadowless)},
 	}) {
-		@title.Title(title.TitleProps{Size: title.Is4}) {
+		@title.Title(title.TitleProps{Size: title.Is4, Level: 2}) {
 			Skills
 		}
-		@SkillCategory("Programming Languages", []SkillTag{
-			{"Go", tag.IsPrimary},
-			{"Python", tag.IsPrimary},
-			{"JavaScript", tag.IsPrimary},
-			{"Shell Scripting", tag.IsPrimary},
+		@SkillCategory("Programming Languages", []string{
+			"Go",
+			"Python",
+			"JavaScript",
+			"Shell Scripting",
 		})
-		@SkillCategory("Backend Development", []SkillTag{
-			{"REST APIs", tag.IsInfo},
-			{"Microservices", tag.IsInfo},
-			{"gRPC", tag.IsInfo},
+		@SkillCategory("Backend Development", []string{
+			"REST APIs",
+			"Microservices",
+			"gRPC",
 		})
-		@SkillCategory("DevOps Tools", []SkillTag{
-			{"Docker", tag.IsSuccess},
-			{"Kubernetes", tag.IsSuccess},
-			{"Pulumi", tag.IsSuccess},
-			{"CI/CD Pipelines", tag.IsSuccess},
-			{"Prometheus/Grafana", tag.IsSuccess},
+		@SkillCategory("DevOps Tools", []string{
+			"Docker",
+			"Kubernetes",
+			"Pulumi",
+			"CI/CD Pipelines",
+			"Prometheus/Grafana",
 		})
-		@SkillCategory("Cloud Platforms", []SkillTag{
-			{"GCP", tag.IsWarning},
-			{"Linode", tag.IsWarning},
-			{"OCI", tag.IsWarning},
+		@SkillCategory("Cloud Platforms", []string{
+			"GCP",
+			"Linode",
+			"OCI",
 		})
-		@SkillCategory("Databases & Search Technologies", []SkillTag{
-			{"MongoDB", tag.IsDanger},
-			{"Redis", tag.IsDanger},
-			{"Elasticsearch", tag.IsDanger},
-			{"SQL", tag.IsDanger},
+		@SkillCategory("Databases & Search Technologies", []string{
+			"MongoDB",
+			"Redis",
+			"Elasticsearch",
+			"SQL",
 		})
-		@SkillCategory("Security Fundamentals", []SkillTag{
-			{"Access Management", tag.IsLink},
-			{"Encryption", tag.IsLink},
-			{"Least Privilege", tag.IsLink},
-			{"Secure Software Development", tag.IsLink},
+		@SkillCategory("Security Fundamentals", []string{
+			"Access Management",
+			"Encryption",
+			"Least Privilege",
+			"Secure Software Development",
 		})
-		@SkillCategory("Other Skills", []SkillTag{
-			{"Linux", tag.IsDark},
-			{"Networking Fundamentals", tag.IsDark},
-			{"Version Control (Git)", tag.IsDark},
+		@SkillCategory("Other Skills", []string{
+			"Linux",
+			"Networking Fundamentals",
+			"Version Control (Git)",
 		})
 	}
 }
 
-type SkillTag struct {
-	Name  string
-	Color tag.Color
-}
-
-templ SkillCategory(categoryName string, skills []SkillTag) {
+templ SkillCategory(categoryName string, skills []string) {
 	@div.Div(div.DivProps{Class: []string{string(helpers.MB5)}}) {
 		@title.Title(title.TitleProps{
 			Size:  title.Is5,
+			Level: 3,
 			Class: []string{string(helpers.MB3)},
 		}) {
 			{ categoryName }
@@ -120,10 +117,9 @@ templ SkillCategory(categoryName string, skills []SkillTag) {
 		@tag.Tags() {
 			for _, skill := range skills {
 				@tag.Tag(tag.TagProps{
-					Size:  tag.IsMedium,
-					Color: skill.Color,
+					Size: tag.IsMedium,
 				}) {
-					{ skill.Name }
+					{ skill }
 				}
 			}
 		}
@@ -134,7 +130,7 @@ templ ProjectsSection() {
 	@box.Box(box.BoxProps{
 		Class: []string{string(helpers.IsShadowless)},
 	}) {
-		@title.Title(title.TitleProps{Size: title.Is4}) {
+		@title.Title(title.TitleProps{Size: title.Is4, Level: 2}) {
 			Projects
 		}
 		@columns.Columns(columns.ColumnsProps{
@@ -143,6 +139,9 @@ templ ProjectsSection() {
 			@ProjectCard("midiwire", "A modern, declarative JavaScript library for creating browser-based MIDI controllers", "https://github.com/alexferl/midiwire")
 			@ProjectCard("tinysyslog", "A tiny and simple syslog server with log rotation written in Go.", "https://github.com/alexferl/tinysyslog")
 			@ProjectCard("zerohttp", "Zero complexity, secure by default HTTP framework for Go.", "https://github.com/zerohttp-dev/zerohttp")
+			@ProjectCard("templaui", "Bulma CSS components for Go's templ templating language.", "https://github.com/alexferl/templaui")
+			@ProjectCard("dxwire", "A web-based patch editor and manager for the Yamaha DX7 synthesizer.", "https://github.com/alexferl/dxwire")
+			@ProjectCard("cure", "A World of Warcraft addon manager written in Go.", "https://github.com/alexferl/cure")
 		}
 	}
 }
@@ -153,30 +152,23 @@ templ ProjectCard(name, description, githubURL string) {
 		SizeTablet:  columns.Size6,
 		SizeMobile:  columns.Size12,
 	}) {
-		@card.Card(card.CardProps{
-			Class: []string{"project-card", string(helpers.IsShadowless)},
+		@anchor.Anchor(anchor.AnchorProps{
+			Href:      githubURL,
+			Target:    anchor.TargetBlank,
+			Rel:       []anchor.Rel{anchor.RelNoopener, anchor.RelNoreferrer},
+			Class:     []string{"project-card-link"},
+			AriaLabel: name + " on GitHub",
 		}) {
-			@card.CardContent() {
-				@title.Title(title.TitleProps{Size: title.Is6}) {
-					{ name }
-				}
-				@paragraph.Paragraph(paragraph.ParagraphProps{Class: []string{"subtitle", string(helpers.IsSize7)}}) {
-					{ description }
-				}
-			}
-			@card.CardFooter() {
-				@card.CardFooterItem(card.CardFooterItemProps{
-					Class: []string{string(helpers.HasTextPrimary)},
-					Attributes: templ.Attributes{
-						"href":   githubURL,
-						"target": "_blank",
-						"rel":    "noopener noreferrer",
-					},
-				}) {
-					@icon.Icon() {
-						@IconGitHub()
+			@card.Card(card.CardProps{
+				Class: []string{"project-card", string(helpers.IsShadowless)},
+			}) {
+				@card.CardContent() {
+					@title.Title(title.TitleProps{Size: title.Is6, Level: 3}) {
+						{ name }
 					}
-					<span>View on GitHub</span>
+					@paragraph.Paragraph(paragraph.ParagraphProps{Class: []string{"subtitle", string(helpers.IsSize7)}}) {
+						{ description }
+					}
 				}
 			}
 		}

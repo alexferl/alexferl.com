@@ -1,7 +1,32 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body > footer {
+  margin-top: auto;
+}
+
+.project-card-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--bulma-radius);
+}
+
 .project-card {
   height: 100%;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.15s ease;
+}
+
+.project-card-link:hover .project-card,
+.project-card-link:focus-visible .project-card {
+  border-color: var(--bulma-border-hover);
 }
 
 .project-card .card-content {
@@ -13,11 +38,34 @@
 }
 
 .box, .card {
-  border: 1px solid #666666;
+  border: 1px solid var(--bulma-border);
 }
 
 .navbar {
-  border-bottom: 1px solid #666666;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-short {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .brand-full {
+    display: none;
+  }
+
+  .brand-short {
+    display: inline;
+  }
+}
+
+.navbar .button.is-white.is-outlined {
+  border-color: transparent;
+}
+
+.navbar .button.is-white.is-outlined:hover,
+.navbar .button.is-white.is-outlined:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .icon svg {

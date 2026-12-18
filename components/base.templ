@@ -5,18 +5,22 @@ import "github.com/alexferl/templaui"
 type PageProps struct {
 	Title       string
 	Description string
+	Canonical   string
 }
 
 templ BasePage(props PageProps, content templ.Component) {
 	@templaui.Document(templaui.DocumentProps{
-		Title:       props.Title,
-		Description: props.Description,
-		NoFavicon:   true,
+		Title:             props.Title,
+		Description:       props.Description,
+		NoFavicon:         true,
+		BrowserThemeColor: "#363636",
 		Bulma: templaui.BulmaCSSProps{
-			UseLocal: true,
+			UseLocal:  true,
+			LocalPath: BulmaLocalPath,
 		},
-	}, ExtraHeadElements()) {
+	}, ExtraHeadElements(props)) {
 		@NavigationBar()
 		@content
+		@SiteFooter()
 	}
 }
