@@ -29,15 +29,8 @@ var staticFiles embed.FS
 
 var hosts = []string{"alexferl.com", "www.alexferl.com"}
 
-var contentSecurityPolicy = sh.NewCSP().
-	DefaultSrc(sh.CSPSelf).
-	ScriptSrc(sh.CSPSelf).
-	ConnectSrc(sh.CSPSelf).
-	ImgSrc(sh.CSPSelf).
-	StyleSrc(sh.CSPSelf).
-	FontSrc(sh.CSPSelf).
-	FrameAncestors(sh.CSPSelf).
-	FormAction(sh.CSPSelf).
+var contentSecurityPolicy = sh.DefaultCSP().
+	ManifestSrc(sh.CSPSelf).
 	String()
 
 func main() {

@@ -135,7 +135,7 @@ func NotFoundContent() templ.Component {
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
-								var templ_7745c5c3_Var8 = []any{string(helpers.HasTextWarning)}
+								var templ_7745c5c3_Var8 = []any{string(helpers.HasTextWarning), "not-found-icon"}
 								templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var8...)
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
@@ -149,7 +149,7 @@ func NotFoundContent() templ.Component {
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}
-								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\" style=\"font-size: 4rem; margin-bottom: 1rem;\"")
+								templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\"")
 								if templ_7745c5c3_Err != nil {
 									return templ_7745c5c3_Err
 								}

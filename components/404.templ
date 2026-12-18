@@ -30,10 +30,7 @@ templ NotFoundContent() {
 					Class: []string{string(helpers.IsShadowless)},
 				}) {
 					@content.Content() {
-						<div
-							class={ string(helpers.HasTextWarning) }
-							style="font-size: 4rem; margin-bottom: 1rem;"
-						>
+						<div class={ string(helpers.HasTextWarning), "not-found-icon" }>
 							@IconError()
 						</div>
 						@title.Title(title.TitleProps{
