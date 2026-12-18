@@ -7,8 +7,10 @@ import (
 	"flag"
 	"io"
 	"log"
+	"mime"
 	"net/http"
 
+	"github.com/alexferl/templaui/bulma"
 	zcautocert "go.zerohttp.dev/contrib/extensions/autocert/v2"
 	zchttp3 "go.zerohttp.dev/contrib/extensions/http3/v2"
 	zcbrotli "go.zerohttp.dev/contrib/middleware/compress/brotli/v2"
@@ -28,21 +30,20 @@ var staticFiles embed.FS
 
 var hosts = []string{"alexferl.com", "www.alexferl.com"}
 
-var contentSecurityPolicy = sh.NewCSP().
-	DefaultSrc(sh.CSPSelf).
-	ScriptSrc(sh.CSPSelf).
-	ConnectSrc(sh.CSPSelf).
-	ImgSrc(sh.CSPSelf).
-	StyleSrc(sh.CSPSelf, "https://cdnjs.cloudflare.com").
-	FontSrc(sh.CSPSelf, "https://cdnjs.cloudflare.com").
-	FrameAncestors(sh.CSPSelf).
-	FormAction(sh.CSPSelf).
+var contentSecurityPolicy = sh.DefaultCSP().
+	ManifestSrc(sh.CSPSelf).
 	String()
 
 func main() {
 	local := flag.Bool("local", false, "run locally without TLS on :8080")
 	localTLS := flag.Bool("local-tls", false, "run locally with TLS on :8443 (requires localhost+2.pem and localhost+2-key.pem)")
 	flag.Parse()
+
+	// Go has no built-in mapping for .webmanifest, so the static handler
+	// would serve it as text/plain. Browsers expect a JSON media type.
+	if err := mime.AddExtensionType(".webmanifest", "application/manifest+json"); err != nil {
+		log.Fatalf("register webmanifest MIME type: %v", err)
+	}
 
 	homeETag, err := etag.WeakETag(func(w io.Writer) error {
 		return components.HomePage().Render(context.Background(), w)
@@ -77,6 +78,7 @@ func main() {
 	)
 
 	app.FilesFS("/public/", staticFiles, "public")
+	app.FilesFS("/static/css/", bulma.FS(), "")
 
 	app.GET("/", zh.HandlerFunc(homeHandler))
 	app.NotFound(zh.HandlerFunc(notFoundHandler))

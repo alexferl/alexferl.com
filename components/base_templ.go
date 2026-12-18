@@ -59,6 +59,9 @@ func BasePage(props PageProps, content templ.Component) templ.Component {
 			Title:       props.Title,
 			Description: props.Description,
 			NoFavicon:   true,
+			Bulma: templaui.BulmaCSSProps{
+				UseLocal: true,
+			},
 		}, ExtraHeadElements()).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err

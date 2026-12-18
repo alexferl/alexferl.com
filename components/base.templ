@@ -12,6 +12,9 @@ templ BasePage(props PageProps, content templ.Component) {
 		Title:       props.Title,
 		Description: props.Description,
 		NoFavicon:   true,
+		Bulma: templaui.BulmaCSSProps{
+			UseLocal: true,
+		},
 	}, ExtraHeadElements()) {
 		@NavigationBar()
 		@content
