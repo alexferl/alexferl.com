@@ -7,7 +7,6 @@ import (
 	"flag"
 	"io"
 	"log"
-	"mime"
 	"net/http"
 
 	"github.com/alexferl/templaui/bulma"
@@ -38,12 +37,6 @@ func main() {
 	local := flag.Bool("local", false, "run locally without TLS on :8080")
 	localTLS := flag.Bool("local-tls", false, "run locally with TLS on :8443 (requires localhost+2.pem and localhost+2-key.pem)")
 	flag.Parse()
-
-	// Go has no built-in mapping for .webmanifest, so the static handler
-	// would serve it as text/plain. Browsers expect a JSON media type.
-	if err := mime.AddExtensionType(".webmanifest", "application/manifest+json"); err != nil {
-		log.Fatalf("register webmanifest MIME type: %v", err)
-	}
 
 	homeETag, err := etag.WeakETag(func(w io.Writer) error {
 		return components.HomePage().Render(context.Background(), w)
