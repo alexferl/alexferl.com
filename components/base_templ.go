@@ -14,6 +14,7 @@ import "github.com/alexferl/templaui"
 type PageProps struct {
 	Title       string
 	Description string
+	Canonical   string
 }
 
 func BasePage(props PageProps, content templ.Component) templ.Component {
@@ -53,16 +54,22 @@ func BasePage(props PageProps, content templ.Component) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
+			templ_7745c5c3_Err = SiteFooter().Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
 			return nil
 		})
 		templ_7745c5c3_Err = templaui.Document(templaui.DocumentProps{
-			Title:       props.Title,
-			Description: props.Description,
-			NoFavicon:   true,
+			Title:             props.Title,
+			Description:       props.Description,
+			NoFavicon:         true,
+			BrowserThemeColor: "#363636",
 			Bulma: templaui.BulmaCSSProps{
-				UseLocal: true,
+				UseLocal:  true,
+				LocalPath: BulmaLocalPath,
 			},
-		}, ExtraHeadElements()).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		}, ExtraHeadElements(props)).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

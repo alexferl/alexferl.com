@@ -5,28 +5,25 @@ import (
 	"github.com/alexferl/templaui/elements/anchor"
 	"github.com/alexferl/templaui/elements/button"
 	"github.com/alexferl/templaui/elements/icon"
-	"github.com/alexferl/templaui/elements/title"
-	"github.com/alexferl/templaui/helpers"
 	"github.com/alexferl/templaui/layout/container"
 )
 
 templ NavigationBar() {
 	@navbar.Navbar(navbar.NavbarProps{
-		Color: navbar.IsPrimary,
-		Class: []string{string(helpers.IsPrimary)},
+		Color: navbar.IsDark,
 	}) {
 		@container.Container(container.ContainerProps{
 			Responsive: container.IsMaxDesktop,
 		}) {
 			@navbar.NavbarBrand() {
 				@navbar.NavbarItem() {
-					@title.Title(title.TitleProps{
-						Size:  title.Is5,
-						Class: []string{string(helpers.HasTextWhite)},
+					@anchor.Anchor(anchor.AnchorProps{
+						Href:      "/",
+						Class:     []string{"title", "is-5"},
+						TextColor: anchor.HasTextWhite,
 					}) {
-						@anchor.Anchor(anchor.AnchorProps{Href: "/", TextColor: anchor.HasTextWhite}) {
-							Alexandre Ferland
-						}
+						<span class="brand-full">Alexandre Ferland</span>
+						<span class="brand-short">Alex</span>
 					}
 				}
 			}
@@ -49,7 +46,6 @@ templ SocialButtons() {
 			Color:      button.IsWhite,
 			Attributes: templ.Attributes{
 				"href":       "mailto:me@alexferl.com",
-				"target":     "_blank",
 				"aria-label": "Email Alexandre Ferland",
 			}}) {
 			@icon.Icon() {
