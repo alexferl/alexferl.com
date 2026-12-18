@@ -533,7 +533,11 @@ func ProjectsSection() templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = ProjectCard("midiwire", "A modern, declarative JavaScript library for creating browser-based MIDI controllers", "https://github.com/alexferl/midiwire").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ProjectCard("zerohttp", "Zero-dependency Go HTTP framework and ecosystem: typed handlers, OpenAPI 3.1, secure defaults, and batteries included.", "https://github.com/zerohttp-dev").Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = ProjectCard("templaui", "Bulma CSS components for Go's templ templating language.", "https://github.com/alexferl/templaui").Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -541,11 +545,7 @@ func ProjectsSection() templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = ProjectCard("zerohttp", "Zero complexity, secure by default HTTP framework for Go.", "https://github.com/zerohttp-dev/zerohttp").Render(ctx, templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = ProjectCard("templaui", "Bulma CSS components for Go's templ templating language.", "https://github.com/alexferl/templaui").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ProjectCard("midiwire", "A modern, declarative JavaScript library for creating browser-based MIDI controllers", "https://github.com/alexferl/midiwire").Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
