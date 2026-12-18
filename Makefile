@@ -1,11 +1,22 @@
-.PHONY: dev audit fmt lint pre-commit run tidy update-deps
+.DEFAULT_GOAL := help
 
-.DEFAULT: help
+.PHONY: help dev audit cover cover-html fmt lint pre-commit run run-tls test bench tidy update-deps docker-build docker-run
+
+GOTESTSUM := go run gotest.tools/gotestsum@v1.13.0 -f testname -- ./... -race -count=1
+TESTFLAGS := -shuffle=on
+COVERFLAGS := -covermode=atomic
+GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+GOVULNCHECK := go run golang.org/x/vuln/cmd/govulncheck@v1.11.0
+
 help:
 	@echo "make dev"
 	@echo "	setup development environment"
 	@echo "make audit"
 	@echo "	conduct quality checks"
+	@echo "make cover"
+	@echo "	generate coverage report"
+	@echo "make cover-html"
+	@echo "	generate coverage HTML report"
 	@echo "make fmt"
 	@echo "	fix code format issues"
 	@echo "make lint"
@@ -13,13 +24,21 @@ help:
 	@echo "make pre-commit"
 	@echo "	run pre-commit hooks"
 	@echo "make run"
-	@echo "	run application"
+	@echo "	run application on http://localhost:8080"
+	@echo "make run-tls"
+	@echo "	run application over TLS on https://localhost:8443"
+	@echo "make test"
+	@echo "	run all tests"
+	@echo "make bench"
+	@echo "	run all benchmarks"
 	@echo "make tidy"
 	@echo "	clean and tidy dependencies"
 	@echo "make update-deps"
 	@echo "	update dependencies"
-
-GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+	@echo "make docker-build"
+	@echo "	build docker image"
+	@echo "make docker-run"
+	@echo "	run docker image"
 
 check-pre-commit:
 ifeq (, $(shell which pre-commit))
@@ -31,7 +50,14 @@ dev: check-pre-commit
 
 audit:
 	go mod verify
-	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+	$(GOVULNCHECK) ./...
+
+cover:
+	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS)
+
+cover-html:
+	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS) -coverprofile=coverage.out
+	go tool cover -html=coverage.out
 
 fmt:
 	$(GOLANGCI_LINT) fmt
@@ -43,13 +69,27 @@ pre-commit: check-pre-commit
 	pre-commit run --all-files
 
 run:
-	go run . -local=true
+	go run . -local
 
 run-tls:
-	go run . -local-tls=true
+	go run . -local-tls
+
+test:
+	$(GOTESTSUM) $(TESTFLAGS)
+
+bench:
+	go test -bench=. -benchmem -run=^$$ ./...
 
 tidy:
 	go mod tidy -v
 
 update-deps: tidy
 	go get -u ./...
+
+# The image starts in production mode and obtains certificates with autocert,
+# so publish the ports it listens on.
+docker-build:
+	docker build -t alexferl.com .
+
+docker-run:
+	docker run --name alexferl.com --rm -v alexferl-certs:/var/cache/certs -p 80:80 -p 443:443 -p 443:443/udp alexferl.com

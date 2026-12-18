@@ -1,7 +1,8 @@
+# Ignore everything, then allow only the inputs the Dockerfile needs.
 *
-!public
-!templates
 !go.mod
 !go.sum
 !**/*.go
+!public
+
 *_test.go

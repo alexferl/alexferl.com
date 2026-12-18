@@ -17,7 +17,7 @@ import (
 	"go.zerohttp.dev/zerohttp/v2/httpx"
 	"go.zerohttp.dev/zerohttp/v2/middleware/compress"
 	"go.zerohttp.dev/zerohttp/v2/middleware/etag"
-	"go.zerohttp.dev/zerohttp/v2/middleware/securityheaders"
+	sh "go.zerohttp.dev/zerohttp/v2/middleware/securityheaders"
 	"golang.org/x/crypto/acme/autocert"
 
 	"alexferlcom/components"
@@ -26,18 +26,23 @@ import (
 //go:embed public
 var staticFiles embed.FS
 
-var csp = "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; frame-ancestors 'self'; form-action 'self';"
 var hosts = []string{"alexferl.com", "www.alexferl.com"}
+
+var contentSecurityPolicy = sh.NewCSP().
+	DefaultSrc(sh.CSPSelf).
+	ScriptSrc(sh.CSPSelf).
+	ConnectSrc(sh.CSPSelf).
+	ImgSrc(sh.CSPSelf).
+	StyleSrc(sh.CSPSelf, "https://cdnjs.cloudflare.com").
+	FontSrc(sh.CSPSelf, "https://cdnjs.cloudflare.com").
+	FrameAncestors(sh.CSPSelf).
+	FormAction(sh.CSPSelf).
+	String()
 
 func main() {
 	local := flag.Bool("local", false, "run locally without TLS on :8080")
 	localTLS := flag.Bool("local-tls", false, "run locally with TLS on :8443 (requires localhost+2.pem and localhost+2-key.pem)")
 	flag.Parse()
-
-	mgr := zcautocert.New(
-		autocert.DirCache("/var/cache/certs"),
-		hosts,
-	)
 
 	homeETag, err := etag.WeakETag(func(w io.Writer) error {
 		return components.HomePage().Render(context.Background(), w)
@@ -46,65 +51,9 @@ func main() {
 		log.Fatalf("tag home page: %v", err)
 	}
 
-	var app *zh.Server
-
-	if *local {
-		app = zh.New(
-			zh.Config{
-				HTTP: zh.HTTPConfig{Addr: "localhost:8080"},
-				SecurityHeaders: securityheaders.Config{
-					ContentSecurityPolicy: csp,
-				},
-			},
-		)
-	} else if *localTLS {
-		h3Server := zchttp3.New(":8443", nil)
-
-		app = zh.New(
-			zh.Config{
-				// Only the TLS listener runs in this mode.
-				HTTP: zh.HTTPConfig{Enabled: new(false)},
-				TLS: zh.TLSConfig{
-					Addr:       "localhost:8443",
-					CertFile:   "localhost+2.pem",
-					KeyFile:    "localhost+2-key.pem",
-					MinVersion: tls.VersionTLS13,
-				},
-				Extensions: zh.ExtensionsConfig{
-					HTTP3Server: h3Server,
-				},
-				SecurityHeaders: securityheaders.Config{
-					ContentSecurityPolicy: csp,
-				},
-			},
-		)
-
-		h3Server.Handler = app
-	} else {
-		h3Server := zchttp3.NewWithAutocert(":443", nil, mgr)
-
-		app = zh.New(
-			zh.Config{
-				HTTP: zh.HTTPConfig{Addr: ":80"},
-				TLS: zh.TLSConfig{
-					Addr:          ":443",
-					MinVersion:    tls.VersionTLS13,
-					RedirectHosts: hosts,
-				},
-				Extensions: zh.ExtensionsConfig{
-					AutocertManager: mgr,
-					HTTP3Server:     h3Server,
-				},
-				SecurityHeaders: securityheaders.Config{
-					ContentSecurityPolicy: csp,
-					StrictTransportSecurity: securityheaders.StrictTransportSecurity{
-						MaxAge:         31536000,
-						PreloadEnabled: true,
-					},
-				},
-			},
-		)
-
+	cfg, h3Server := serverConfig(*local, *localTLS)
+	app := zh.New(cfg)
+	if h3Server != nil {
 		h3Server.Handler = app
 	}
 
@@ -129,16 +78,64 @@ func main() {
 
 	app.FilesFS("/public/", staticFiles, "public")
 
-	app.GET("/", zh.HandlerFunc(func(w http.ResponseWriter, r *http.Request) error {
-		w.Header().Set(httpx.HeaderContentType, httpx.MIMETextHTMLCharset)
-		return components.HomePage().Render(r.Context(), w)
-	}))
-
-	app.NotFound(zh.HandlerFunc(func(w http.ResponseWriter, r *http.Request) error {
-		w.Header().Set(httpx.HeaderContentType, httpx.MIMETextHTMLCharset)
-		w.WriteHeader(http.StatusNotFound)
-		return components.NotFoundPage().Render(r.Context(), w)
-	}))
+	app.GET("/", zh.HandlerFunc(homeHandler))
+	app.NotFound(zh.HandlerFunc(notFoundHandler))
 
 	log.Fatal(app.Start(context.Background()))
+}
+
+// serverConfig returns the configuration for the selected run mode. For modes
+// that support HTTP/3, it also returns the HTTP/3 server, whose Handler must be
+// set to the application once the application is created.
+func serverConfig(local, localTLS bool) (zh.Config, *zchttp3.Server) {
+	cfg := zh.Config{
+		SecurityHeaders: sh.Config{ContentSecurityPolicy: contentSecurityPolicy},
+	}
+
+	switch {
+	case local:
+		cfg.HTTP = zh.HTTPConfig{Addr: "localhost:8080"}
+		return cfg, nil
+
+	case localTLS:
+		// Only the TLS listener runs in this mode.
+		cfg.HTTP = zh.HTTPConfig{Enabled: new(false)}
+		cfg.TLS = zh.TLSConfig{
+			Addr:       "localhost:8443",
+			CertFile:   "localhost+2.pem",
+			KeyFile:    "localhost+2-key.pem",
+			MinVersion: tls.VersionTLS13,
+		}
+		h3Server := zchttp3.New(":8443", nil)
+		cfg.Extensions.HTTP3Server = h3Server
+		return cfg, h3Server
+
+	default:
+		mgr := zcautocert.New(autocert.DirCache("/var/cache/certs"), hosts)
+		cfg.HTTP = zh.HTTPConfig{Addr: ":80"}
+		cfg.TLS = zh.TLSConfig{
+			Addr:          ":443",
+			MinVersion:    tls.VersionTLS13,
+			RedirectHosts: hosts,
+		}
+		cfg.Extensions.AutocertManager = mgr
+		cfg.SecurityHeaders.StrictTransportSecurity = sh.StrictTransportSecurity{
+			MaxAge:         31536000,
+			PreloadEnabled: true,
+		}
+		h3Server := zchttp3.NewWithAutocert(":443", nil, mgr)
+		cfg.Extensions.HTTP3Server = h3Server
+		return cfg, h3Server
+	}
+}
+
+func homeHandler(w http.ResponseWriter, r *http.Request) error {
+	w.Header().Set(httpx.HeaderContentType, httpx.MIMETextHTMLCharset)
+	return components.HomePage().Render(r.Context(), w)
+}
+
+func notFoundHandler(w http.ResponseWriter, r *http.Request) error {
+	w.Header().Set(httpx.HeaderContentType, httpx.MIMETextHTMLCharset)
+	w.WriteHeader(http.StatusNotFound)
+	return components.NotFoundPage().Render(r.Context(), w)
 }
