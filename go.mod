@@ -9,8 +9,8 @@ require (
 	go.zerohttp.dev/contrib/extensions/http3/v2 v2.0.0
 	go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0
 	go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0
-	go.zerohttp.dev/zerohttp/v2 v2.0.0
-	golang.org/x/crypto v0.61.0
+	go.zerohttp.dev/zerohttp/v2 v2.2.0
+	golang.org/x/crypto v0.62.0
 )
 
 require (
@@ -20,7 +20,7 @@ require (
 	github.com/cli/browser v1.3.0 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
-	github.com/klauspost/compress v1.20.5 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/natefinch/atomic v1.0.1 // indirect

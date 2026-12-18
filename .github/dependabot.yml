@@ -1,12 +1,35 @@
 version: 2
+
 updates:
   - package-ecosystem: gomod
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    groups:
+      zerohttp:
+        patterns:
+          - "go.zerohttp.dev/**"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      docker:
+        patterns:
+          - "*"
+
+  - package-ecosystem: pre-commit
     directory: /
     schedule:
       interval: weekly

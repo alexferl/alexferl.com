@@ -1,33 +1,37 @@
-FROM golang:1.27-alpine AS builder
+# syntax=docker/dockerfile:1
 
+# Build stages run on the build host and cross-compile to the target platform,
+# so an arm64 host does not produce an amd64 binary (or vice versa).
+
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS builder
 WORKDIR /build
 
-RUN apk add --no-cache git ca-certificates
-RUN adduser -D -u 1337 zerohttp
-
 COPY go.mod go.sum ./
-RUN go mod download
+RUN --mount=type=cache,target=/go/pkg/mod \
+    go mod download
 
 COPY . .
 
-ARG GOOS=linux
-ARG GOARCH=amd64
+ARG TARGETOS
+ARG TARGETARCH
 
-ENV GOOS=$GOOS
-ENV GOARCH=$GOARCH
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} \
+    go build -trimpath -ldflags="-s -w" -o /build/server .
 
-RUN mkdir -p /var/cache/certs
-RUN chown -R zerohttp:zerohttp /var/cache/certs
-RUN chmod -R 700 /var/cache/certs
+# Autocert caches certificates here. Create it in the builder stage so the
+# distroless runtime has a directory the nonroot user can write to.
+RUN mkdir -p /var/cache/certs && chown 65532:65532 /var/cache/certs
 
-RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o zerohttp ./main.go
+FROM gcr.io/distroless/static-debian13:nonroot
 
-FROM scratch
-COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
-COPY --from=builder /etc/passwd /etc/passwd
-COPY --from=builder /build/zerohttp /zerohttp
-COPY --from=builder --chown=1337:1337 /var/cache/certs /var/cache/certs
+COPY --from=builder /build/server /server
+COPY --from=builder --chown=nonroot:nonroot /var/cache/certs /var/cache/certs
 
-USER zerohttp
+# 80 and 443 for HTTP/HTTPS, 443/udp for HTTP/3.
+EXPOSE 80 443 443/udp
 
-ENTRYPOINT ["/zerohttp"]
+USER nonroot:nonroot
+
+ENTRYPOINT ["/server"]
