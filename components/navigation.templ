@@ -30,7 +30,10 @@ templ NavigationBar() {
 			@navbar.NavbarMenu() {
 				@navbar.NavbarEnd() {
 					@navbar.NavbarItem() {
-						@SocialButtons()
+						@button.Buttons() {
+							@SocialButtons()
+							@ThemeToggle()
+						}
 					}
 				}
 			}
@@ -39,44 +42,64 @@ templ NavigationBar() {
 }
 
 templ SocialButtons() {
-	@button.Buttons() {
-		@button.Button(button.ButtonProps{
-			Kind:       button.KindAnchor,
-			IsOutlined: true,
-			Color:      button.IsWhite,
-			Attributes: templ.Attributes{
-				"href":       "mailto:me@alexferl.com",
-				"aria-label": "Email Alexandre Ferland",
-			}}) {
-			@icon.Icon() {
-				@IconEnvelope()
-			}
+	@button.Button(button.ButtonProps{
+		Kind:       button.KindAnchor,
+		IsOutlined: true,
+		Color:      button.IsWhite,
+		Attributes: templ.Attributes{
+			"href":       "mailto:me@alexferl.com",
+			"aria-label": "Email Alexandre Ferland",
+		}}) {
+		@icon.Icon() {
+			@IconEnvelope()
 		}
-		@button.Button(button.ButtonProps{
-			Kind:       button.KindAnchor,
-			IsOutlined: true,
-			Color:      button.IsWhite,
-			Attributes: templ.Attributes{
-				"href":       "https://github.com/alexferl",
-				"target":     "_blank",
-				"aria-label": "Visit Alexandre Ferland's GitHub profile",
-			}}) {
-			@icon.Icon() {
-				@IconGitHub()
-			}
+	}
+	@button.Button(button.ButtonProps{
+		Kind:       button.KindAnchor,
+		IsOutlined: true,
+		Color:      button.IsWhite,
+		Attributes: templ.Attributes{
+			"href":       "https://github.com/alexferl",
+			"target":     "_blank",
+			"aria-label": "Visit Alexandre Ferland's GitHub profile",
+		}}) {
+		@icon.Icon() {
+			@IconGitHub()
 		}
-		@button.Button(button.ButtonProps{
-			Kind:       button.KindAnchor,
-			IsOutlined: true,
-			Color:      button.IsWhite,
-			Attributes: templ.Attributes{
-				"href":       "https://www.linkedin.com/in/alexferl",
-				"target":     "_blank",
-				"aria-label": "Visit Alexandre Ferland's LinkedIn profile",
-			}}) {
-			@icon.Icon() {
-				@IconLinkedIn()
-			}
+	}
+	@button.Button(button.ButtonProps{
+		Kind:       button.KindAnchor,
+		IsOutlined: true,
+		Color:      button.IsWhite,
+		Attributes: templ.Attributes{
+			"href":       "https://www.linkedin.com/in/alexferl",
+			"target":     "_blank",
+			"aria-label": "Visit Alexandre Ferland's LinkedIn profile",
+		}}) {
+		@icon.Icon() {
+			@IconLinkedIn()
 		}
+	}
+}
+
+// ThemeToggle cycles the color theme between system, light, and dark.
+// The script at /public/theme.js applies the stored preference before
+// the first paint and keeps the button label in sync.
+templ ThemeToggle() {
+	@button.Button(button.ButtonProps{
+		Type:       "button",
+		IsOutlined: true,
+		Color:      button.IsWhite,
+		Attributes: templ.Attributes{
+			"data-theme-toggle": "",
+			"aria-label":        "Color theme: System. Activate to switch to Light.",
+			"title":             "Switch to Light theme",
+		},
+	}) {
+		<span class="icon theme-toggle-icon" aria-hidden="true">
+			<span class="theme-icon theme-icon-system">@IconCircleHalf()</span>
+			<span class="theme-icon theme-icon-light">@IconSun()</span>
+			<span class="theme-icon theme-icon-dark">@IconMoon()</span>
+		</span>
 	}
 }
