@@ -77,3 +77,23 @@ body > footer {
   font-size: 4rem;
   margin-bottom: 1rem;
 }
+
+/* The theme toggle stacks one icon per preference in the same grid cell,
+   so switching modes never shifts the button. theme.js sets
+   data-theme-mode on <html> before first paint; without JavaScript the
+   system icon is shown. */
+.theme-toggle-icon {
+  display: inline-grid;
+}
+
+.theme-icon {
+  grid-area: 1 / 1;
+  display: none;
+}
+
+:root[data-theme-mode="system"] .theme-icon-system,
+:root[data-theme-mode="light"] .theme-icon-light,
+:root[data-theme-mode="dark"] .theme-icon-dark,
+:root:not([data-theme-mode]) .theme-icon-system {
+  display: block;
+}
