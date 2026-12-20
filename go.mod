@@ -9,7 +9,7 @@ require (
 	go.zerohttp.dev/contrib/extensions/http3/v2 v2.0.0
 	go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0
 	go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0
-	go.zerohttp.dev/zerohttp/v2 v2.3.0
+	go.zerohttp.dev/zerohttp/v2 v2.4.1
 	golang.org/x/crypto v0.62.0
 )
 
@@ -26,13 +26,13 @@ require (
 	github.com/natefinch/atomic v1.0.1 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.66.0 // indirect
-	github.com/xyproto/randomstring v1.2.0 // indirect
-	golang.org/x/mod v0.43.0 // indirect
+	github.com/xyproto/randomstring v1.2.1 // indirect
+	golang.org/x/mod v0.44.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
-	golang.org/x/tools v0.53.0 // indirect
+	golang.org/x/tools v0.54.0 // indirect
 )
 
 tool github.com/a-h/templ/cmd/templ
