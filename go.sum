@@ -46,8 +46,8 @@ go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0 h1:G/p8e8N2ljz9DbuK
 go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0/go.mod h1:O8qos/Zd/DV2HyWuJdf7HLe+grz2WX/BQKiwB+KAUto=
 go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0 h1:FFdt20WEzRx2obCPHko1EWzV4/a9PAqDlfzEbnZs7xU=
 go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0/go.mod h1:3uaCWCd6s/TlaVucZXDQO0lRHUptEshQrCnOaeL1FWs=
-go.zerohttp.dev/zerohttp/v2 v2.4.1 h1:SC+kJKzZ3ig3BZFy1two7Skber/WtUQ6RAUOPQsmGhQ=
-go.zerohttp.dev/zerohttp/v2 v2.4.1/go.mod h1:c7+EaqW3dlG3guZVCAwjZD7SawT9xsQ21hHjDCZKgPM=
+go.zerohttp.dev/zerohttp/v2 v2.4.3 h1:VswaZBYJ4xTZa4t63MhrJtWAnPxl4tRNq5PQ9fMS8nc=
+go.zerohttp.dev/zerohttp/v2 v2.4.3/go.mod h1:c7+EaqW3dlG3guZVCAwjZD7SawT9xsQ21hHjDCZKgPM=
 golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
 golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
 golang.org/x/mod v0.44.0 h1:hg0fDBZ88WVX4qybWUskhnZCKlW/QT+FsC6RL0a8DhQ=
