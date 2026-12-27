@@ -28,8 +28,8 @@ github.com/quic-go/go-ossfuzz-seeds v0.1.0 h1:APacT+iIaNF6fd8AGEiN3bT/Jtkd2jz4v4
 github.com/quic-go/go-ossfuzz-seeds v0.1.0/go.mod h1:3IOHRbJIc+L6YKMwfDtJAM9Vj9k0YY4muhuyUYk5tbk=
 github.com/quic-go/qpack v0.6.0 h1:g7W+BMYynC1LbYLSqRt8PBg5Tgwxn214ZZR34VIOjz8=
 github.com/quic-go/qpack v0.6.0/go.mod h1:lUpLKChi8njB4ty2bFLX2x4gzDqXwUpaO1DP9qMDZII=
-github.com/quic-go/quic-go v0.66.0 h1:NCsBBGZrI2HZC6aKt4I89T5i4Crt39EYNqkh0w2Wgmg=
-github.com/quic-go/quic-go v0.66.0/go.mod h1:RAro2j2yN9a9EiPACLHT9IB2NXCvGQmmo/alT0yYI0w=
+github.com/quic-go/quic-go v0.67.0 h1:Hkbp3hI0oyGE3yAo/+HlqLNnxhoxwdW397waplyrXCQ=
+github.com/quic-go/quic-go v0.67.0/go.mod h1:EsGfq90HtWYx4/Spn8YTmFdqUXf0XeyR9nsm+Yz4/LU=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/xyproto/randomstring v1.2.1 h1:58CdpM//+BammBLFV3tsKt6ObvKjM636koSw81gjGVE=
@@ -46,8 +46,8 @@ go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0 h1:G/p8e8N2ljz9DbuK
 go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0/go.mod h1:O8qos/Zd/DV2HyWuJdf7HLe+grz2WX/BQKiwB+KAUto=
 go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0 h1:FFdt20WEzRx2obCPHko1EWzV4/a9PAqDlfzEbnZs7xU=
 go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0/go.mod h1:3uaCWCd6s/TlaVucZXDQO0lRHUptEshQrCnOaeL1FWs=
-go.zerohttp.dev/zerohttp/v2 v2.4.1 h1:SC+kJKzZ3ig3BZFy1two7Skber/WtUQ6RAUOPQsmGhQ=
-go.zerohttp.dev/zerohttp/v2 v2.4.1/go.mod h1:c7+EaqW3dlG3guZVCAwjZD7SawT9xsQ21hHjDCZKgPM=
+go.zerohttp.dev/zerohttp/v2 v2.11.0 h1:RaGdP8gybm+gW6M95WHlJmvANtfXNBqN11FFUblGbfw=
+go.zerohttp.dev/zerohttp/v2 v2.11.0/go.mod h1:c7+EaqW3dlG3guZVCAwjZD7SawT9xsQ21hHjDCZKgPM=
 golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
 golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
 golang.org/x/mod v0.44.0 h1:hg0fDBZ88WVX4qybWUskhnZCKlW/QT+FsC6RL0a8DhQ=
