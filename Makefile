@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help dev audit cover cover-html fmt lint pre-commit run run-tls test bench tidy update-deps docker-build docker-run
+.PHONY: help dev audit cover cover-html fmt lint pre-commit run test bench tidy update-deps docker-build docker-run
 
 GOTESTSUM := go run gotest.tools/gotestsum@v1.13.0 -f testname -- ./... -race -count=1
 TESTFLAGS := -shuffle=on
@@ -25,8 +25,6 @@ help:
 	@echo "	run pre-commit hooks"
 	@echo "make run"
 	@echo "	run application on http://localhost:8080"
-	@echo "make run-tls"
-	@echo "	run application over TLS on https://localhost:8443"
 	@echo "make test"
 	@echo "	run all tests"
 	@echo "make bench"
@@ -69,10 +67,7 @@ pre-commit: check-pre-commit
 	pre-commit run --all-files
 
 run:
-	go run . -local
-
-run-tls:
-	go run . -local-tls
+	go run .
 
 test:
 	$(GOTESTSUM) $(TESTFLAGS)
@@ -86,10 +81,9 @@ tidy:
 update-deps: tidy
 	go get -u ./...
 
-# The image starts in production mode and obtains certificates with autocert,
-# so publish the ports it listens on.
+# The image serves plain HTTP on :8080; TLS is terminated by the load balancer.
 docker-build:
 	docker build -t alexferl.com .
 
 docker-run:
-	docker run --name alexferl.com --rm -v alexferl-certs:/var/cache/certs -p 80:80 -p 443:443 -p 443:443/udp alexferl.com
+	docker run --name alexferl.com --rm -p 8080:8080 alexferl.com

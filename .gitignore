@@ -8,9 +8,6 @@ coverage.html
 # Go workspace file
 go.work
 
-# Local TLS certificates
-*.pem
-
 # Editors
 .DS_Store
 .idea/

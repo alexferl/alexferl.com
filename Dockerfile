@@ -20,17 +20,11 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} \
     go build -trimpath -ldflags="-s -w" -o /build/server .
 
-# Autocert caches certificates here. Create it in the builder stage so the
-# distroless runtime has a directory the nonroot user can write to.
-RUN mkdir -p /var/cache/certs && chown 65532:65532 /var/cache/certs
-
 FROM gcr.io/distroless/static-debian13:nonroot
 
 COPY --from=builder /build/server /server
-COPY --from=builder --chown=nonroot:nonroot /var/cache/certs /var/cache/certs
 
-# 80 and 443 for HTTP/HTTPS, 443/udp for HTTP/3.
-EXPOSE 80 443 443/udp
+EXPOSE 8080
 
 USER nonroot:nonroot
 
