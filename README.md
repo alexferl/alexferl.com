@@ -10,7 +10,6 @@ Requires Go 1.27 or newer. The `pre-commit` target also requires
 ```sh
 make help      # list available targets
 make run       # run on http://localhost:8080
-make run-tls   # run over TLS on https://localhost:8443
 make test      # run tests
 make audit     # go mod verify and govulncheck
 make lint      # run golangci-lint
