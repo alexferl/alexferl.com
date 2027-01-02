@@ -1,7 +1,7 @@
 package components
 
 templ ExtraHeadElements(props PageProps) {
-	<script src="/public/theme.js"></script>
+	<script src={ AssetURL("theme.js") }></script>
 	<link rel="apple-touch-icon" sizes="180x180" href="/public/apple-touch-icon.png"/>
 	<link rel="icon" type="image/png" sizes="32x32" href="/public/favicon-32x32.png"/>
 	<link rel="icon" type="image/png" sizes="16x16" href="/public/favicon-16x16.png"/>
@@ -17,5 +17,5 @@ templ ExtraHeadElements(props PageProps) {
 		<meta property="og:url" content={ props.Canonical }/>
 	}
 	<meta name="twitter:card" content="summary"/>
-	<link rel="stylesheet" href="/public/style.css"/>
+	<link rel="stylesheet" href={ AssetURL("style.css") }/>
 }

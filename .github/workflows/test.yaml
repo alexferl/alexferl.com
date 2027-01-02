@@ -70,14 +70,14 @@ jobs:
           context: .
           push: false
           load: true
-          tags: alexferl.com:ci
+          tags: alexferl-www:ci
 
       # The image serves plain HTTP on :8080; TLS is terminated by the load
       # balancer. A 200 for alexferl.com proves the server is up without
       # needing a publicly reachable host.
       - name: Smoke test image
         run: |
-          docker run -d --name site-smoke -p 8080:8080 alexferl.com:ci
+          docker run -d --name site-smoke -p 8080:8080 alexferl-www:ci
           for _ in $(seq 1 30); do
             code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: alexferl.com' http://localhost:8080/ || true)
             if [ "$code" = "200" ]; then break; fi

@@ -34,8 +34,8 @@ go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0 h1:G/p8e8N2ljz9DbuK
 go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0/go.mod h1:O8qos/Zd/DV2HyWuJdf7HLe+grz2WX/BQKiwB+KAUto=
 go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0 h1:FFdt20WEzRx2obCPHko1EWzV4/a9PAqDlfzEbnZs7xU=
 go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0/go.mod h1:3uaCWCd6s/TlaVucZXDQO0lRHUptEshQrCnOaeL1FWs=
-go.zerohttp.dev/zerohttp/v2 v2.11.0 h1:RaGdP8gybm+gW6M95WHlJmvANtfXNBqN11FFUblGbfw=
-go.zerohttp.dev/zerohttp/v2 v2.11.0/go.mod h1:c7+EaqW3dlG3guZVCAwjZD7SawT9xsQ21hHjDCZKgPM=
+go.zerohttp.dev/zerohttp/v2 v2.12.0 h1:IOiyXfsqkPXgP/dQPu44ViWxpIL0yOqk1nY4Pt2QXZo=
+go.zerohttp.dev/zerohttp/v2 v2.12.0/go.mod h1:c7+EaqW3dlG3guZVCAwjZD7SawT9xsQ21hHjDCZKgPM=
 golang.org/x/mod v0.44.0 h1:hg0fDBZ88WVX4qybWUskhnZCKlW/QT+FsC6RL0a8DhQ=
 golang.org/x/mod v0.44.0/go.mod h1:xvLutBHi5/CniiRvjdOQFmiqkA+6W75eqB/YrRpUnVo=
 golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
