@@ -27,6 +27,15 @@ var contentSecurityPolicy = sh.DefaultCSP().
 	String()
 
 func main() {
+	assets, err := zh.NewAssets(staticFiles, zh.AssetConfig{
+		Dir:    "public",
+		Prefix: "/public/",
+	})
+	if err != nil {
+		log.Fatalf("build assets: %v", err)
+	}
+	components.SetAssetResolver(assets.URL)
+
 	homeETag, err := etag.WeakETag(func(w io.Writer) error {
 		return components.HomePage().Render(context.Background(), w)
 	})
@@ -39,14 +48,21 @@ func main() {
 		SecurityHeaders: sh.Config{
 			ContentSecurityPolicy: contentSecurityPolicy,
 			StrictTransportSecurity: sh.StrictTransportSecurity{
-				MaxAge:         31536000,
-				PreloadEnabled: true,
+				MaxAge:            31536000,
+				IncludeSubdomains: true,
+				PreloadEnabled:    true,
 			},
+			// TLS terminates at the trusted load balancer, which sets X-Forwarded-Proto.
+			TrustForwardedProto: new(true),
 		},
 		StaticCacheControl: staticCacheControl,
 	})
 
 	app.Use(
+		etag.New(etag.Config{
+			Validator: etag.ByPath(map[string]string{"/": homeETag}),
+			Vary:      []string{httpx.HeaderAcceptEncoding},
+		}),
 		compress.New(compress.Config{
 			Algorithms: []compress.Algorithm{
 				"br",
@@ -59,13 +75,9 @@ func main() {
 				zczstd.Provider{},
 			},
 		}),
-		etag.New(etag.Config{
-			Validator: etag.ByPath(map[string]string{"/": homeETag}),
-			Vary:      []string{httpx.HeaderAcceptEncoding},
-		}),
 	)
 
-	app.FilesFS("/public/", staticFiles, "public")
+	app.AssetsFS(assets)
 	app.FilesFS(components.BulmaLocalPrefix, bulma.FS(), "")
 
 	app.GET("/", zh.HandlerFunc(homeHandler))

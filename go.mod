@@ -7,7 +7,7 @@ require (
 	github.com/alexferl/templaui v1.2.0
 	go.zerohttp.dev/contrib/middleware/compress/brotli/v2 v2.0.0
 	go.zerohttp.dev/contrib/middleware/compress/zstd/v2 v2.0.0
-	go.zerohttp.dev/zerohttp/v2 v2.11.0
+	go.zerohttp.dev/zerohttp/v2 v2.12.0
 )
 
 require (

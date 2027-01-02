@@ -83,7 +83,7 @@ update-deps: tidy
 
 # The image serves plain HTTP on :8080; TLS is terminated by the load balancer.
 docker-build:
-	docker build -t alexferl.com .
+	docker build -t alexferl-www .
 
 docker-run:
-	docker run --name alexferl.com --rm -p 8080:8080 alexferl.com
+	docker run --name alexferl-www --rm -p 8080:8080 alexferl-www
